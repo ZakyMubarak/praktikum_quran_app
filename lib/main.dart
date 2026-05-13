@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/providers.dart';
+import 'screens/screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,16 +12,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Quran Ku',
-      theme: ThemeData(
-        primarySwatch: Colors.green,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: Text('Quran Ku')),
-        body: Center(child: Text('Quran App - Coming Soon')),
+    return ChangeNotifierProvider(
+      create: (context) => SurahProvider()..fetchSurahList(),
+      child: MaterialApp(
+        title: 'Quran App',
+        theme: ThemeData(
+          primarySwatch: Colors.green,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
+        ),
+        initialRoute: '/',
+        routes: {
+          '/': (context) => const ListSurahScreen(),
+          '/surah-detail': (context) {
+            final surahNumber =
+                ModalRoute.of(context)!.settings.arguments as int;
+            return Text('data');
+          },
+        },
+        debugShowCheckedModeBanner: false,
       ),
     );
   }
