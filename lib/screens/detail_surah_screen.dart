@@ -30,7 +30,40 @@ class DetailSurahScreen extends StatelessWidget {
         backgroundColor: Colors.green[800],
         foregroundColor: Colors.white,
       ),
-      body: Center(child: Text('Detail Surah')),
+      body: Consumer<SurahProvider>(
+        builder: (context, provider, child) {
+          if (provider.isLoading && provider.selectedSurah == null) {
+            return Center(child: CircularProgressIndicator());
+          }
+          if (provider.errorMessage.isNotEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.error_outline, size: 64, color: Colors.red),
+                  SizedBox(height: 16),
+                  Text(
+                    provider.errorMessage,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 16, color: Colors.red),
+                  ),
+                  SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () {
+                      provider.fetchSurahDetail(surahNumber);
+                    },
+                    child: Text('Coba Lagi'),
+                  ),
+                ],
+              ),
+            );
+          }
+          if (provider.selectedSurah == null) {
+            return Center(child: Text('Tidak ada data surah'));
+          }
+          return Text('Detail Surah');
+        },
+      ),
     );
   }
 }
