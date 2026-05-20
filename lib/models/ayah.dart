@@ -3,7 +3,7 @@ class Ayah {
   final String teksArab;
   final String teksLatin;
   final String teksIndonesia;
-  final Map<String, String>? audio;
+  final Map<String, String> audio;
 
   Ayah({
     required this.nomorAyat,
